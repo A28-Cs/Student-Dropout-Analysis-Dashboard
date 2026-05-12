@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dropout Prediction Dashboard</title>
+    <meta name="description" content="Interactive dashboard visualizing student dropout prediction data with multiple chart types including pie charts, box plots, heatmaps and more.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="bg-circle bg-circle-1"></div>
+        <div class="bg-circle bg-circle-2"></div>
+        <div class="bg-circle bg-circle-3"></div>
+        <div class="bg-circle bg-circle-4"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                        <path d="M6 12v5c0 2 4 4 6 4s6-2 6-4v-5"/>
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    <h1>Student Dropout Prediction</h1>
+                    <p class="subtitle">Data Analysis Dashboard</p>
+                </div>
+            </div>
+            <div class="header-stats">
+                <div class="stat-pill" id="stat-total">
+                    <span class="stat-value">10,000</span>
+                    <span class="stat-label">Students</span>
+                </div>
+                <div class="stat-pill" id="stat-dropout">
+                    <span class="stat-value">23.5%</span>
+                    <span class="stat-label">Dropout Rate</span>
+                </div>
+                <div class="stat-pill" id="stat-gpa">
+                    <span class="stat-value">2.31</span>
+                    <span class="stat-label">Avg GPA</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="nav-tabs" id="navTabs">
+        <button class="nav-tab active" data-section="overview" id="tab-overview">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+                <rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>
+            </svg>
+            Overview
+        </button>
+        <button class="nav-tab" data-section="demographics" id="tab-demographics">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+            Demographics
+        </button>
+        <button class="nav-tab" data-section="academics" id="tab-academics">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+            </svg>
+            Academics
+        </button>
+        <button class="nav-tab" data-section="correlations" id="tab-correlations">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+            </svg>
+            Correlations
+        </button>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+
+        <!-- Section: Overview -->
+        <section class="section active" id="section-overview">
+            <div class="section-header">
+                <h2>Dataset Overview</h2>
+                <p>Key metrics and distributions from the student dropout prediction dataset</p>
+            </div>
+
+            <!-- KPI Cards -->
+            <div class="kpi-grid">
+                <div class="kpi-card" id="kpi-1">
+                    <div class="kpi-icon" style="background: linear-gradient(135deg, #6366f1, #8b5cf6);">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                        </svg>
+                    </div>
+                    <div class="kpi-info">
+                        <span class="kpi-value" id="kpi-total-students">10,000</span>
+                        <span class="kpi-label">Total Students</span>
+                    </div>
+                </div>
+                <div class="kpi-card" id="kpi-2">
+                    <div class="kpi-icon" style="background: linear-gradient(135deg, #ef4444, #f97316);">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24">
+                            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                            <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+                        </svg>
+                    </div>
+                    <div class="kpi-info">
+                        <span class="kpi-value" id="kpi-dropout-count">2,354</span>
+                        <span class="kpi-label">Dropouts</span>
+                    </div>
+                </div>
+                <div class="kpi-card" id="kpi-3">
+                    <div class="kpi-icon" style="background: linear-gradient(135deg, #10b981, #06b6d4);">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24">
+                            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                            <path d="M6 12v5c0 2 4 4 6 4s6-2 6-4v-5"/>
+                        </svg>
+                    </div>
+                    <div class="kpi-info">
+                        <span class="kpi-value" id="kpi-avg-gpa">2.31</span>
+                        <span class="kpi-label">Avg GPA</span>
+                    </div>
+                </div>
+                <div class="kpi-card" id="kpi-4">
+                    <div class="kpi-icon" style="background: linear-gradient(135deg, #f59e0b, #eab308);">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="12 6 12 12 16 14"/>
+                        </svg>
+                    </div>
+                    <div class="kpi-info">
+                        <span class="kpi-value" id="kpi-avg-study">4.01</span>
+                        <span class="kpi-label">Avg Study Hrs/Day</span>
+                    </div>
+                </div>
+                <div class="kpi-card" id="kpi-5">
+                    <div class="kpi-icon" style="background: linear-gradient(135deg, #ec4899, #f43f5e);">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                        </svg>
+                    </div>
+                    <div class="kpi-info">
+                        <span class="kpi-value" id="kpi-avg-stress">5.51</span>
+                        <span class="kpi-label">Avg Stress Index</span>
+                    </div>
+                </div>
+                <div class="kpi-card" id="kpi-6">
+                    <div class="kpi-icon" style="background: linear-gradient(135deg, #3b82f6, #6366f1);">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24">
+                            <line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                        </svg>
+                    </div>
+                    <div class="kpi-info">
+                        <span class="kpi-value" id="kpi-avg-income">$38,377</span>
+                        <span class="kpi-label">Avg Family Income</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Grid -->
+            <div class="charts-grid-2">
+                <div class="chart-card" id="chart-dropout-pie-card">
+                    <div class="chart-header">
+                        <h3>Dropout Distribution</h3>
+                        <span class="chart-badge">Pie Chart</span>
+                    </div>
+                    <div class="chart-container" id="chart-dropout-pie"></div>
+                </div>
+                <div class="chart-card" id="chart-parttime-pie-card">
+                    <div class="chart-header">
+                        <h3>Part-Time Job Distribution</h3>
+                        <span class="chart-badge">Pie Chart</span>
+                    </div>
+                    <div class="chart-container" id="chart-parttime-pie"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Demographics -->
+        <section class="section" id="section-demographics">
+            <div class="section-header">
+                <h2>Demographics Analysis</h2>
+                <p>Student demographic breakdowns and distributions</p>
+            </div>
+            <div class="charts-grid-2">
+                <div class="chart-card" id="chart-age-pie-card">
+                    <div class="chart-header">
+                        <h3>Age Category Distribution</h3>
+                        <span class="chart-badge">Pie Chart</span>
+                    </div>
+                    <div class="chart-container" id="chart-age-pie"></div>
+                </div>
+                <div class="chart-card" id="chart-age-bar-card">
+                    <div class="chart-header">
+                        <h3>Age Category Count</h3>
+                        <span class="chart-badge">Bar Chart</span>
+                    </div>
+                    <div class="chart-container" id="chart-age-bar"></div>
+                </div>
+            </div>
+            <div class="charts-grid-3">
+                <div class="chart-card" id="chart-gender-pie-card">
+                    <div class="chart-header">
+                        <h3>Gender Distribution</h3>
+                        <span class="chart-badge">Pie Chart</span>
+                    </div>
+                    <div class="chart-container" id="chart-gender-pie"></div>
+                </div>
+                <div class="chart-card" id="chart-female-dropout-card">
+                    <div class="chart-header">
+                        <h3>Female Dropout</h3>
+                        <span class="chart-badge">Pie Chart</span>
+                    </div>
+                    <div class="chart-container" id="chart-female-dropout"></div>
+                </div>
+                <div class="chart-card" id="chart-male-dropout-card">
+                    <div class="chart-header">
+                        <h3>Male Dropout</h3>
+                        <span class="chart-badge">Pie Chart</span>
+                    </div>
+                    <div class="chart-container" id="chart-male-dropout"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Academics -->
+        <section class="section" id="section-academics">
+            <div class="section-header">
+                <h2>Academic Performance</h2>
+                <p>Stress, GPA, and family income analysis</p>
+            </div>
+            <div class="charts-grid-1">
+                <div class="chart-card chart-card-wide" id="chart-stress-gpa-card">
+                    <div class="chart-header">
+                        <h3>Stress Index vs GPA</h3>
+                        <span class="chart-badge">Line Chart</span>
+                    </div>
+                    <div class="chart-container chart-container-tall" id="chart-stress-gpa"></div>
+                </div>
+            </div>
+            <div class="charts-grid-1">
+                <div class="chart-card chart-card-wide" id="chart-income-box-card">
+                    <div class="chart-header">
+                        <h3>Family Income by Dropout Status</h3>
+                        <span class="chart-badge">Box Plot</span>
+                    </div>
+                    <div class="chart-container chart-container-tall" id="chart-income-box"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Correlations -->
+        <section class="section" id="section-correlations">
+            <div class="section-header">
+                <h2>Correlation Analysis</h2>
+                <p>Relationships between numerical features</p>
+            </div>
+            <div class="charts-grid-1">
+                <div class="chart-card chart-card-wide" id="chart-heatmap-card">
+                    <div class="chart-header">
+                        <h3>Correlation Matrix</h3>
+                        <span class="chart-badge">Heatmap</span>
+                    </div>
+                    <div class="chart-container chart-container-heatmap" id="chart-heatmap"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" id="footer">
+        <div class="footer-content">
+            <p>&copy; 2026 Student Dropout Prediction Dashboard &mdash; Data Analysis Project</p>
+            <p class="footer-sub">Built with Plotly.js &bull; Dataset: Student Dropout Prediction (10,000 records)</p>
+        </div>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="charts.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
